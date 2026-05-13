@@ -1,54 +1,38 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import "@/styles/landing.scss";
+import { LeadFormProvider } from "@/context/LeadFormContext";
+import Header from "@/components/Header";
+import LeadFormModal from "@/components/LeadFormModal";
+import Hero from "@/components/sections/Hero";
+import Problem from "@/components/sections/Problem";
+import Memory from "@/components/sections/Memory";
+import Solution from "@/components/sections/Solution";
+import Process from "@/components/sections/Process";
+import Audio from "@/components/sections/Audio";
+import Platform from "@/components/sections/Platform";
+import Author from "@/components/sections/Author";
+import FinalCTA from "@/components/sections/FinalCTA";
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
+export default function App() {
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
-
-function App() {
-  return (
-    <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
-    </div>
+    <LeadFormProvider>
+      <div className="ne-app" data-testid="ne-app-root">
+        <Header />
+        <main>
+          <Hero />
+          <Problem />
+          <Memory />
+          <Solution />
+          <Process />
+          <Audio />
+          <Platform />
+          <Author />
+          <FinalCTA />
+        </main>
+        <footer className="ne-footer" data-testid="site-footer">
+          © {new Date().getFullYear()} NeuroEnglish · Premium Neuro Language System
+        </footer>
+        <LeadFormModal />
+      </div>
+    </LeadFormProvider>
   );
 }
-
-export default App;
